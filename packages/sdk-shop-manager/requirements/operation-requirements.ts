@@ -61,7 +61,7 @@ export type ShopManagerOperationId =
 export const OPERATION_REQUIREMENTS: Readonly<Partial<Record<ShopManagerOperationId, OperationRequirement>>> = {
   cancelAppointment: { anyOf: ['appointments:cancel'], allOf: [], conditional: [], authenticated: false, conditions: {} },
   createAppointment: { anyOf: ['appointments:create', 'shop:schedule:edit'], allOf: [], conditional: [], authenticated: false, conditions: {} },
-  createAssignment: { anyOf: ['shop:bay:assign'], allOf: [], conditional: [], authenticated: false, conditions: {} },
+  createAssignment: { anyOf: ['shop:bay:assign'], allOf: [], conditional: ['shop:schedule:edit'], authenticated: false, conditions: { conflictOverride: { code: 'shop:schedule:edit', kind: 'requiredWhen', fields: [] } } },
   executeConflictOverride: { anyOf: ['shop:conflict:override'], allOf: [], conditional: [], authenticated: false, conditions: {} },
   getAppointmentById: { anyOf: ['appointments:view', 'shop:schedule:view'], allOf: [], conditional: [], authenticated: false, conditions: {} },
   getScheduleCapacity: { anyOf: ['shop:schedule:view'], allOf: [], conditional: [], authenticated: false, conditions: {} },

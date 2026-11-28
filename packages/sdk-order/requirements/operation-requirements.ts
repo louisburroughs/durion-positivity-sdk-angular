@@ -100,7 +100,7 @@ export type OrderOperationId =
  * `isOperationPermitted` from @durion-sdk/transport applies these rules.
  */
 export const OPERATION_REQUIREMENTS: Readonly<Partial<Record<OrderOperationId, OperationRequirement>>> = {
-  addCartItem: { anyOf: ['order:line:create'], allOf: [], conditional: [], authenticated: false, conditions: {} },
+  addCartItem: { anyOf: ['order:line:create'], allOf: [], conditional: ['order:line:enter_manual_price'], authenticated: false, conditions: { manualPrice: { code: 'order:line:enter_manual_price', kind: 'requiredWhen', fields: [] } } },
   applyOrderDiscount: { anyOf: ['order:order:discount'], allOf: [], conditional: [], authenticated: false, conditions: {} },
   applyPriceOverride: { anyOf: ['order:price_override:apply'], allOf: [], conditional: [], authenticated: false, conditions: {} },
   approvePriceOverride: { anyOf: ['order:price_override:approve'], allOf: [], conditional: [], authenticated: false, conditions: {} },
@@ -113,7 +113,7 @@ export const OPERATION_REQUIREMENTS: Readonly<Partial<Record<OrderOperationId, O
   checkoutOrder: { anyOf: ['order:order:checkout'], allOf: [], conditional: ['order:order:charge_on_account'], authenticated: false, conditions: { onAccountTender: { code: 'order:order:charge_on_account', kind: 'requiredWhen', fields: [] } } },
   clearOrderDiscount: { anyOf: ['order:order:discount'], allOf: [], conditional: [], authenticated: false, conditions: {} },
   closePurchaseOrder: { anyOf: ['order:purchase_order:approve'], allOf: [], conditional: [], authenticated: false, conditions: {} },
-  confirmSessionClose: { anyOf: ['order:session:close'], allOf: [], conditional: [], authenticated: false, conditions: {} },
+  confirmSessionClose: { anyOf: ['order:session:close'], allOf: [], conditional: ['order:session:approve_variance'], authenticated: false, conditions: { overShortVariance: { code: 'order:session:approve_variance', kind: 'requiredWhen', fields: [] } } },
   createCart: { anyOf: ['order:order:create'], allOf: [], conditional: [], authenticated: false, conditions: {} },
   createPurchaseOrder: { anyOf: ['order:purchase_order:create'], allOf: [], conditional: [], authenticated: false, conditions: {} },
   createReturn: { anyOf: ['order:return:create'], allOf: [], conditional: [], authenticated: false, conditions: {} },
