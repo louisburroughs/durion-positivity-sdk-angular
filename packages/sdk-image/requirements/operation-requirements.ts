@@ -48,8 +48,8 @@ export type ImageOperationId =
 export const OPERATION_REQUIREMENTS: Readonly<Partial<Record<ImageOperationId, OperationRequirement>>> = {
   attachImageOwner: { anyOf: ['image:image:store'], allOf: [], conditional: [], authenticated: false, conditions: {} },
   deleteOwnedImage: { anyOf: ['image:image:delete'], allOf: [], conditional: [], authenticated: false, conditions: {} },
-  getImageByFilename: { anyOf: [], allOf: [], conditional: [], authenticated: true, conditions: {} },
-  getImageById: { anyOf: [], allOf: [], conditional: [], authenticated: true, conditions: {} },
+  getImageByFilename: { anyOf: [], allOf: [], conditional: ['image:image:view'], authenticated: true, conditions: { ownedImage: { code: 'image:image:view', kind: 'requiredWhen', fields: [] } } },
+  getImageById: { anyOf: [], allOf: [], conditional: ['image:image:view'], authenticated: true, conditions: { ownedImage: { code: 'image:image:view', kind: 'requiredWhen', fields: [] } } },
   listImagesByOwner: { anyOf: ['image:image:view'], allOf: [], conditional: [], authenticated: false, conditions: {} },
   storeImage: { anyOf: ['image:image:store'], allOf: [], conditional: [], authenticated: false, conditions: {} },
 };
