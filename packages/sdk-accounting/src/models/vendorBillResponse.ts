@@ -36,7 +36,7 @@ export interface VendorBillResponse {
      */
     availableActions: Array<VendorBillAvailableAction>;
     /**
-     * Bill date
+     * Bill date: a local date-time in the tenant\'s accounting time zone, sent without an offset. Read it as that zone\'s wall time, never as the reader\'s local time or as UTC
      */
     billDate?: string;
     /**
@@ -72,7 +72,7 @@ export interface VendorBillResponse {
      */
     documentType?: VendorBillResponseDocumentTypeEnum;
     /**
-     * Due date
+     * Due date: a local date-time in the tenant\'s accounting time zone, sent without an offset
      */
     dueDate?: string;
     /**

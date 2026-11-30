@@ -11,10 +11,14 @@ import { BankReconciliationExceptionRequest } from './bankReconciliationExceptio
 
 
 /**
- * Optional close request carrying a bank reconciliation exception
+ * Optional close request carrying a bank reconciliation exception or an early-close override
  */
 export interface PeriodCloseRequest {
     bankReconciliationException?: BankReconciliationExceptionRequest | null;
+    /**
+     * Why the period closes before it has ended, that is while its last day is today or later in the tenant\'s accounting time zone (#4352); 10 to 1000 characters (400 VALIDATION_ERROR otherwise). Honoured for a caller holding accounting:period:override and recorded in the PERIOD_CLOSE_EARLY audit row; without it, or without the permission, such a close is refused with 422 PERIOD_NOT_ENDED. Ignored when the period has ended
+     */
+    earlyCloseJustification?: string | null;
 }
 
 function isOptionalPeriodCloseRequestPropertyOfType(
@@ -56,7 +60,7 @@ export function instanceOfPeriodCloseRequest(value: object): value is PeriodClos
     const _v = value as Record<string, unknown>;
 
     const requiredProperties = createPeriodCloseRequestPropertyNames();
-    const optionalStringProperties = createPeriodCloseRequestOptionalProperties();
+    const optionalStringProperties = createPeriodCloseRequestOptionalProperties({ name: 'earlyCloseJustification', nullable: true }, );
     const optionalNumberProperties = createPeriodCloseRequestOptionalProperties();
     const optionalBooleanProperties = createPeriodCloseRequestOptionalProperties();
 
