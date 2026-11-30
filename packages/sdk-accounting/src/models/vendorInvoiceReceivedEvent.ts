@@ -15,7 +15,7 @@ import { InvoiceLineItem } from './invoiceLineItem';
  */
 export interface VendorInvoiceReceivedEvent {
     /**
-     * Invoice due date
+     * Invoice due date, read as invoiceDate is: a local date-time in the tenant\'s accounting time zone, an offset value being converted to it
      */
     dueDate?: string;
     /**
@@ -23,7 +23,7 @@ export interface VendorInvoiceReceivedEvent {
      */
     eventId: string;
     /**
-     * Invoice date
+     * Invoice date: a local date-time in the tenant\'s accounting time zone. A value sent with an offset (for example a trailing Z) is taken as an instant and converted to that zone (422 ACCOUNTING_TIME_ZONE_UNSET when the tenant has no accounting time zone)
      */
     invoiceDate: string;
     /**
