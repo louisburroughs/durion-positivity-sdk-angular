@@ -26,9 +26,9 @@ export interface SalesOrderLineResponse {
      */
     discountPercent?: number;
     /**
-     * Fulfillment status of the line
+     * Whether the selling location can cover the line: AVAILABLE, or BACKORDER when it cannot. A BACKORDER line is still sold and charged; the label is advisory until pos-inventory confirms it after checkout
      */
-    fulfillmentStatus?: string;
+    fulfillmentStatus?: SalesOrderLineResponseFulfillmentStatusEnum;
     /**
      * Shop-internal line note
      */
@@ -94,6 +94,12 @@ export interface SalesOrderLineResponse {
      */
     unitPrice?: number;
 }
+export enum SalesOrderLineResponseFulfillmentStatusEnum {
+    Available = 'AVAILABLE',
+    Backorder = 'BACKORDER'
+};
+
+
 
 function isOptionalSalesOrderLineResponsePropertyOfType(
     value: Record<string, unknown>,
