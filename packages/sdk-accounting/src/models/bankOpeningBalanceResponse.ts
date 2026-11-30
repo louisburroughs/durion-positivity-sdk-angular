@@ -47,10 +47,6 @@ export interface BankOpeningBalanceResponse {
      */
     outstandingItems: Array<BankOpeningBalanceItem>;
     /**
-     * True when this answers a replayed requestId with the first result
-     */
-    replayed?: boolean;
-    /**
      * The bank\'s balance at the end of asOfDate
      */
     statementBalance: number;
@@ -97,7 +93,7 @@ export function instanceOfBankOpeningBalanceResponse(value: object): value is Ba
     const requiredProperties = createBankOpeningBalanceResponsePropertyNames('accountCode', 'asOfDate', 'bookBalance', 'currencyCode', 'glAccountId', 'journalEntryId', 'journalEntryNumber', 'outstandingItems', 'statementBalance', );
     const optionalStringProperties = createBankOpeningBalanceResponseOptionalProperties({ name: 'accountCode', nullable: false }, { name: 'asOfDate', nullable: false }, { name: 'currencyCode', nullable: false }, { name: 'glAccountId', nullable: false }, { name: 'journalEntryId', nullable: false }, { name: 'journalEntryNumber', nullable: false }, );
     const optionalNumberProperties = createBankOpeningBalanceResponseOptionalProperties({ name: 'bookBalance', nullable: false }, { name: 'statementBalance', nullable: false }, );
-    const optionalBooleanProperties = createBankOpeningBalanceResponseOptionalProperties({ name: 'replayed', nullable: false }, );
+    const optionalBooleanProperties = createBankOpeningBalanceResponseOptionalProperties();
 
     return requiredProperties.every((propertyName) => propertyName in _v && _v[propertyName] !== undefined)
         && optionalStringProperties.every((property) => isOptionalBankOpeningBalanceResponsePropertyOfType(_v, property.name, 'string', property.nullable))

@@ -192,9 +192,9 @@ export class BankDepositsService extends BaseService {
      * @param reportProgress flag to report request and response progress.
      * @param options additional options
      */
-    public recordBankDeposit(idempotencyKey: string, depositRecordRequest: DepositRecordRequest, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<object>;
-    public recordBankDeposit(idempotencyKey: string, depositRecordRequest: DepositRecordRequest, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<object>>;
-    public recordBankDeposit(idempotencyKey: string, depositRecordRequest: DepositRecordRequest, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<object>>;
+    public recordBankDeposit(idempotencyKey: string, depositRecordRequest: DepositRecordRequest, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<DepositResponse>;
+    public recordBankDeposit(idempotencyKey: string, depositRecordRequest: DepositRecordRequest, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<DepositResponse>>;
+    public recordBankDeposit(idempotencyKey: string, depositRecordRequest: DepositRecordRequest, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<DepositResponse>>;
     public recordBankDeposit(idempotencyKey: string, depositRecordRequest: DepositRecordRequest, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
         if (idempotencyKey === null || idempotencyKey === undefined) {
             throw new Error('Required parameter idempotencyKey was null or undefined when calling recordBankDeposit.');
@@ -245,7 +245,7 @@ export class BankDepositsService extends BaseService {
 
         let localVarPath = `/v1/accounting/deposits`;
         const { basePath, withCredentials } = this.configuration;
-        return this.httpClient.request<object>('post', `${basePath}${localVarPath}`,
+        return this.httpClient.request<DepositResponse>('post', `${basePath}${localVarPath}`,
             {
                 context: localVarHttpContext,
                 body: depositRecordRequest,
@@ -270,9 +270,9 @@ export class BankDepositsService extends BaseService {
      * @param reportProgress flag to report request and response progress.
      * @param options additional options
      */
-    public reverseBankDeposit(depositId: string, idempotencyKey: string, depositReversalRequest: DepositReversalRequest, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<object>;
-    public reverseBankDeposit(depositId: string, idempotencyKey: string, depositReversalRequest: DepositReversalRequest, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<object>>;
-    public reverseBankDeposit(depositId: string, idempotencyKey: string, depositReversalRequest: DepositReversalRequest, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<object>>;
+    public reverseBankDeposit(depositId: string, idempotencyKey: string, depositReversalRequest: DepositReversalRequest, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<DepositResponse>;
+    public reverseBankDeposit(depositId: string, idempotencyKey: string, depositReversalRequest: DepositReversalRequest, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<DepositResponse>>;
+    public reverseBankDeposit(depositId: string, idempotencyKey: string, depositReversalRequest: DepositReversalRequest, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<DepositResponse>>;
     public reverseBankDeposit(depositId: string, idempotencyKey: string, depositReversalRequest: DepositReversalRequest, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
         if (depositId === null || depositId === undefined) {
             throw new Error('Required parameter depositId was null or undefined when calling reverseBankDeposit.');
@@ -326,7 +326,7 @@ export class BankDepositsService extends BaseService {
 
         let localVarPath = `/v1/accounting/deposits/${this.configuration.encodeParam({name: "depositId", value: depositId, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: "uuid"})}/reversal`;
         const { basePath, withCredentials } = this.configuration;
-        return this.httpClient.request<object>('post', `${basePath}${localVarPath}`,
+        return this.httpClient.request<DepositResponse>('post', `${basePath}${localVarPath}`,
             {
                 context: localVarHttpContext,
                 body: depositReversalRequest,

@@ -26,6 +26,8 @@ import { BankAccountProfileRequest } from '../models/bankAccountProfileRequest';
 import { BankAccountProfileResponse } from '../models/bankAccountProfileResponse';
 // @ts-ignore
 import { BankOpeningBalanceRequest } from '../models/bankOpeningBalanceRequest';
+// @ts-ignore
+import { BankOpeningBalanceResponse } from '../models/bankOpeningBalanceResponse';
 
 // @ts-ignore
 import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
@@ -54,9 +56,9 @@ export class BankAccountsService extends BaseService {
      * @param reportProgress flag to report request and response progress.
      * @param options additional options
      */
-    public establishBankOpeningBalance(glAccountId: string, idempotencyKey: string, bankOpeningBalanceRequest: BankOpeningBalanceRequest, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<object>;
-    public establishBankOpeningBalance(glAccountId: string, idempotencyKey: string, bankOpeningBalanceRequest: BankOpeningBalanceRequest, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<object>>;
-    public establishBankOpeningBalance(glAccountId: string, idempotencyKey: string, bankOpeningBalanceRequest: BankOpeningBalanceRequest, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<object>>;
+    public establishBankOpeningBalance(glAccountId: string, idempotencyKey: string, bankOpeningBalanceRequest: BankOpeningBalanceRequest, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<BankOpeningBalanceResponse>;
+    public establishBankOpeningBalance(glAccountId: string, idempotencyKey: string, bankOpeningBalanceRequest: BankOpeningBalanceRequest, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<BankOpeningBalanceResponse>>;
+    public establishBankOpeningBalance(glAccountId: string, idempotencyKey: string, bankOpeningBalanceRequest: BankOpeningBalanceRequest, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<BankOpeningBalanceResponse>>;
     public establishBankOpeningBalance(glAccountId: string, idempotencyKey: string, bankOpeningBalanceRequest: BankOpeningBalanceRequest, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
         if (glAccountId === null || glAccountId === undefined) {
             throw new Error('Required parameter glAccountId was null or undefined when calling establishBankOpeningBalance.');
@@ -110,7 +112,7 @@ export class BankAccountsService extends BaseService {
 
         let localVarPath = `/v1/accounting/bank-accounts/${this.configuration.encodeParam({name: "glAccountId", value: glAccountId, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: "uuid"})}/opening-balance`;
         const { basePath, withCredentials } = this.configuration;
-        return this.httpClient.request<object>('post', `${basePath}${localVarPath}`,
+        return this.httpClient.request<BankOpeningBalanceResponse>('post', `${basePath}${localVarPath}`,
             {
                 context: localVarHttpContext,
                 body: bankOpeningBalanceRequest,
