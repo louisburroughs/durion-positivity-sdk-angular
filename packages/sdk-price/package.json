@@ -1,6 +1,6 @@
 {
   "name": "@durion-sdk/price",
-  "version": "0.387.0-alpha",
+  "version": "0.388.0-alpha",
   "description": "OpenAPI client for @durion-sdk/price",
   "author": "OpenAPI-Generator Contributors",
   "repository": {
