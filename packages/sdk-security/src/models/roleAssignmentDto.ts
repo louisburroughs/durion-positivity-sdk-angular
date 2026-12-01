@@ -23,11 +23,11 @@ export interface RoleAssignmentDto {
      */
     createdBy?: string;
     /**
-     * Exclusive end of the effective window
+     * Exclusive end of the effective window, as a UTC instant; null when the window is open-ended
      */
     effectiveEndDate?: string;
     /**
-     * Inclusive start of the effective window
+     * Inclusive start of the effective window, as a UTC instant; null only on a malformed row
      */
     effectiveStartDate?: string;
     /**
